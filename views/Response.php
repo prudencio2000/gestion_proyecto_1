@@ -2,4 +2,4 @@
 error_reporting(0);
 
 header("Content-Type: application/json");
-echo json_encode($respuesta);
+echo is_null($respuesta) ? "" : json_encode($respuesta );

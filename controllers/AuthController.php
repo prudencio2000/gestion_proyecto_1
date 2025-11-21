@@ -4,14 +4,29 @@ namespace Controllers;
 use MVC\Router; // <- Aquí importas la clase correcta
 
 class AuthController {
-     public static function login(Router $router) {
-           $respuesta = [   // ✅ corregido
-        "status" => "ok",
-        "mensaje" => "Todo funciona correctamente"
-    ];
+   public static function auth(Router $router) {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $respuesta = self::postAuth();
+        } elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            $respuesta = self::getAuth();
+        }
 
-    $router->render('Response', [
-        'respuesta' => $respuesta  // pasa el array, no JSON
-    ]);
+        $router->render('Response', [
+            'respuesta' => $respuesta 
+        ]);
+    }
+
+    private static function getAuth() {
+        return [
+            "status" => "ok",
+            "mensaje" => "Entró en GET"
+        ];
+    }
+
+    private static function postAuth() {
+        return [
+            "status" => "ok",
+            "mensaje" => "Entró en POST"
+        ];
     }
 }

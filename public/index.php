@@ -9,7 +9,8 @@ $router = new Router();
 
 
 // Login
-$router->get('/login', [AuthController::class, 'login']);
+$router->get('/auth', [AuthController::class, 'auth']);
+$router->post('/auth', [AuthController::class, 'auth']);
 
 
 
